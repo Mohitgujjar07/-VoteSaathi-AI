@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>VoteSaathi AI — आपका चुनाव साथी</title>
+    <meta name="description" content="India's Smartest Election Companion. Empowering every voter with AI guidance.">
+    
+    <!-- Theme & Icons -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗳️</text></svg>">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#060B18">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="msapplication-TileColor" content="#060B18">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <a href="#chat-textarea" class="skip-link">Skip to chat</a>
+
+    <!-- Main Shell -->
+    <div id="app-shell">
+        
+        <!-- Premium Header -->
+        <header id="app-header">
+            <div class="logo-group">
+                <div class="logo-text">VoteSaathi AI</div>
+                <div class="logo-subtitle">आपका चुनाव साथी</div>
+            </div>
+            
+            <div class="header-right" style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+                <div id="persona-pill-container"></div>
+                
+                <div class="lang-selector-wrapper" style="position: relative;">
+                    <button id="lang-pill" class="header-icon-btn" style="width: auto; padding: 0 12px; font-size: 13px; font-weight: 600; gap: 6px;">
+                        <span id="current-lang-icon">🇮🇳</span> <span id="current-lang-code">EN</span>
+                    </button>
+                    <div id="lang-dropdown" class="lang-dropdown hidden">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <button id="bell-btn" class="header-icon-btn" aria-label="Notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notification-dot hidden" style="position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; background: #22C55E; border-radius: 50%; box-shadow: 0 0 8px rgba(34,197,94,0.5);"></span>
+                </button>
+                
+                <button id="settings-btn" class="header-icon-btn" aria-label="Settings">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main content area — only child that scrolls -->
+        <main id="main-content">
+            
+            <!-- Chat View -->
+            <section id="view-chat" class="app-view active">
+                <div id="chat-messages">
+                    <div id="chat-messages-inner">
+                        <!-- Welcome State -->
+                        <div id="chat-empty-state">
+                            <div class="empty-logo">🗳️</div>
+                            <h2 class="empty-title">Namaste! <span class="native-emoji">🙏</span></h2>
+                            <p class="empty-subtitle">I'm VoteSaathi, your election companion.<br>How can I help you today?</p>
+                            <div class="empty-chips-grid" id="initial-suggestions">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        <!-- Messages go here -->
+                    </div>
+                </div>
+                
+                <div id="chat-input-bar">
+                    <div id="chat-input-inner">
+                        <button id="mic-btn" aria-label="Voice input">
+                            <i class="fa-solid fa-microphone"></i>
+                        </button>
+                        <textarea id="chat-textarea" placeholder="Ask VoteSaathi anything..." rows="1" aria-label="Message Input"></textarea>
+                        <button id="send-btn" disabled aria-label="Send message">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div id="input-hint">VoteSaathi AI can provide election guidance for every Indian citizen.</div>
+                </div>
+            </section>
+
+            <!-- Timeline View -->
+            <section id="view-timeline" class="app-view">
+                <div class="view-scrollable">
+                    <div class="view-inner">
+                        <h2 class="vs-section-title">Election Timeline</h2>
+                        <div id="timeline-state-tabs" class="tabs-row scroll-hide" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 16px;"></div>
+                        <div id="timeline-countdown"></div>
+                        <div id="timeline-content" style="display: flex; flex-direction: column; gap: 16px;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Booth View -->
+            <section id="view-booth" class="app-view">
+                <div class="view-scrollable">
+                    <div class="view-inner">
+                        <h2 class="vs-section-title">Booth Locator</h2>
+                        <div id="booth-step-1" class="vs-card">
+                            <div class="form-group" style="margin-bottom: 20px;">
+                                <label class="vs-label">State / UT</label>
+                                <input type="text" id="booth-state-search" placeholder="Search state..." class="vs-input" style="margin-bottom: 8px;">
+                                <select id="booth-state" class="vs-select"></select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 24px;">
+                                <label class="vs-label">District</label>
+                                <select id="booth-district" class="vs-select" disabled>
+                                    <option value="">Select State First</option>
+                                </select>
+                            </div>
+                            <button id="booth-next-btn" class="btn-primary" style="width: 100%;">Next Step</button>
+                        </div>
+                        <div id="booth-step-2" class="vs-card hidden">
+                            <div class="form-group" style="margin-bottom: 24px;">
+                                <label class="vs-label">EPIC or Name</label>
+                                <input type="text" id="booth-epic" placeholder="Enter Voter ID or Name" class="vs-input">
+                            </div>
+                            <button id="booth-find-btn" class="btn-primary" style="width: 100%;">Find My Booth</button>
+                            <button id="booth-back-btn" class="btn-ghost" style="width: 100%; margin-top: 8px;">Back</button>
+                        </div>
+                        <div id="booth-results" class="hidden" style="margin-top: 20px;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz View -->
+            <section id="view-quiz" class="app-view">
+                <div class="view-scrollable">
+                    <div class="view-inner">
+                        <h2 class="vs-section-title">Voter Quiz</h2>
+                        <div id="quiz-setup" class="vs-card" style="text-align: center; padding: 32px 24px;">
+                            <div style="font-size: 48px; margin-bottom: 16px;">🧠</div>
+                            <h3 style="color: var(--text-primary); margin-bottom: 12px;">Test Your Knowledge</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 24px;">Earn badges and learn about your rights.</p>
+                            
+                            <div class="form-group" style="text-align: left; margin-bottom: 20px;">
+                                <label class="vs-label">Difficulty</label>
+                                <div style="display: flex; gap: 8px;">
+                                    <label class="chip-label"><input type="radio" name="difficulty" value="Easy" checked class="hidden"> <span class="chip">Easy</span></label>
+                                    <label class="chip-label"><input type="radio" name="difficulty" value="Medium" class="hidden"> <span class="chip">Medium</span></label>
+                                    <label class="chip-label"><input type="radio" name="difficulty" value="Hard" class="hidden"> <span class="chip">Hard</span></label>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="text-align: left; margin-bottom: 24px;">
+                                <label class="vs-label">Category</label>
+                                <select id="quiz-category" class="vs-select">
+                                    <option value="General">General Awareness</option>
+                                    <option value="Process">Voting Process</option>
+                                    <option value="Rights">Voter Rights</option>
+                                    <option value="History">Election History</option>
+                                </select>
+                            </div>
+
+                            <button id="start-quiz-btn" class="btn-primary" style="width: 100%; max-width: 280px;">Start Quiz</button>
+                        </div>
+                        <div id="quiz-content" class="hidden"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Checklist View -->
+            <section id="view-checklist" class="app-view">
+                <div class="view-scrollable">
+                    <div class="view-inner">
+                        <h2 class="vs-section-title">Checklist</h2>
+                        <div id="checklist-stepper" class="vs-card">
+                            <div class="stepper-dots" style="display: flex; justify-content: center; gap: 8px; margin-bottom: 24px;">
+                                <div class="step-dot active" data-step="1"></div>
+                                <div class="step-dot" data-step="2"></div>
+                                <div class="step-dot" data-step="3"></div>
+                            </div>
+                            <div id="check-step-1">
+                                <label class="vs-label">Voting State</label>
+                                <select id="check-state" class="vs-select" style="margin-bottom: 20px;"></select>
+                                <button class="btn-primary next-step" style="width: 100%;">Continue</button>
+                            </div>
+                            <div id="check-step-2" class="hidden">
+                                <label class="vs-label">Voter Category</label>
+                                <select id="check-voter-type" class="vs-select" style="margin-bottom: 20px;">
+                                    <option value="Regular">Regular Voter</option>
+                                    <option value="First-time">First-time Voter</option>
+                                    <option value="Senior Citizen">Senior Citizen (80+)</option>
+                                    <option value="PwD">Person with Disability</option>
+                                    <option value="NRI">NRI Voter</option>
+                                </select>
+                                <button class="btn-primary next-step" style="width: 100%;">Continue</button>
+                            </div>
+                            <div id="check-step-3" class="hidden">
+                                <label class="vs-label">Election Type</label>
+                                <select id="check-election-type" class="vs-select" style="margin-bottom: 20px;">
+                                    <option value="Lok Sabha">Lok Sabha</option>
+                                    <option value="State Assembly">State Assembly</option>
+                                    <option value="Local Body">Local Body</option>
+                                </select>
+                                <button id="checklist-generate-btn" class="btn-primary" style="width: 100%;">Generate Checklist</button>
+                            </div>
+                        </div>
+                        <div id="checklist-results" class="hidden" style="margin-top: 20px;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- News View -->
+            <section id="view-news" class="app-view">
+                <div class="view-scrollable">
+                    <div class="view-inner">
+                        <h2 class="vs-section-title">Live Updates</h2>
+                        <div id="news-categories" class="tabs-row scroll-hide" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 16px; margin-bottom: 4px;">
+                            <button class="chip active" data-cat="Elections">Elections</button>
+                            <button class="chip" data-cat="ECI Updates">ECI</button>
+                            <button class="chip" data-cat="Politics">Politics</button>
+                            <button class="chip" data-cat="Voter Rights">Rights</button>
+                            <button class="chip" data-cat="Saved">Saved</button>
+                        </div>
+                        <div id="news-container" style="display: flex; flex-direction: column; gap: 12px;"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Overlays -->
+        <div id="modal-overlay" class="hidden"></div>
+        <div id="timeline-modal" class="vs-card hidden"></div>
+        
+        <!-- Bottom Tab Bar -->
+        <nav id="bottom-tab-bar" role="tablist">
+            <button class="tab-item active" data-view="view-chat" role="tab" aria-selected="true" aria-label="Chat">
+                <span class="tab-icon" aria-hidden="true">💬</span>
+                <span class="tab-label">Chat</span>
+            </button>
+            <button class="tab-item" data-view="view-timeline" role="tab" aria-selected="false" aria-label="Timeline">
+                <span class="tab-icon" aria-hidden="true">📅</span>
+                <span class="tab-label">Timeline</span>
+            </button>
+            <button class="tab-item" data-view="view-booth" role="tab" aria-selected="false" aria-label="Find Booth">
+                <span class="tab-icon" aria-hidden="true">📍</span>
+                <span class="tab-label">Booth</span>
+            </button>
+            <button class="tab-item" data-view="view-quiz" role="tab" aria-selected="false" aria-label="Quiz">
+                <span class="tab-icon" aria-hidden="true">🧠</span>
+                <span class="tab-label">Quiz</span>
+            </button>
+            <button class="tab-item" data-view="view-checklist" role="tab" aria-selected="false" aria-label="Checklist">
+                <span class="tab-icon" aria-hidden="true">📋</span>
+                <span class="tab-label">Checklist</span>
+            </button>
+            <button class="tab-item" data-view="view-news" role="tab" aria-selected="false" aria-label="News">
+                <span class="tab-icon" aria-hidden="true">📰</span>
+                <span class="tab-label">News</span>
+            </button>
+        </nav>
+
+        <!-- Overlays -->
+        <div id="settings-backdrop"></div>
+        <div id="settings-drawer" role="dialog" aria-modal="true" aria-label="Settings">
+            <div id="settings-header">
+                <h2>Settings</h2>
+                <button id="close-settings" class="header-icon-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="settings-body">
+                <div class="settings-section">
+                    <div class="settings-section-label">Language</div>
+                    <div id="drawer-lang-list" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;"></div>
+                </div>
+                
+                <div class="settings-section">
+                    <div class="settings-section-label">Voice & Sound</div>
+                    <div class="settings-row">
+                        <div>
+                            <div class="settings-row-label">Auto-speak</div>
+                            <div class="settings-row-sub">Read AI replies aloud</div>
+                        </div>
+                        <div id="auto-speak-toggle" class="toggle-switch">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+                    <div class="settings-row" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+                        <div class="settings-row-label">Voice Speed</div>
+                        <input type="range" id="voice-speed" min="0.75" max="1.5" step="0.1" value="1" style="width: 100%; accent-color: var(--saffron);">
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-section-label">Persona</div>
+                    <div class="vs-card vs-card-accent" style="padding: 16px;">
+                        <div id="detected-persona-label" style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Persona: General</div>
+                        <button id="reset-persona-btn" class="btn-secondary" style="width: 100%; padding: 8px;">Reset Detection</button>
+                    </div>
+                </div>
+
+                <div class="settings-section" style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border-default); text-align: center;">
+                    <div style="font-size: 12px; color: var(--text-muted);">VoteSaathi AI v2.2.0</div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Powered by Gemini 2.0 Flash ⚡</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast-container"></div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/voice.js"></script>
+    <script src="/static/timeline.js"></script>
+    <script src="/static/quiz.js"></script>
+    <script src="/static/checklist.js"></script>
+    <script src="/static/booth.js"></script>
+    <script src="/static/notifications.js"></script>
+    <script src="/static/news.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

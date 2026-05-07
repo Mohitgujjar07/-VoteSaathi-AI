@@ -1,0 +1,70 @@
+{
+  "last_updated": "2026-01-01",
+  "upcoming_elections": [
+    {
+      "state": "Bihar",
+      "election_type": "State Assembly",
+      "year": 2025,
+      "status": "completed",
+      "phases": 1,
+      "polling_date": "2025-10-28",
+      "result_date": "2025-11-08",
+      "seats": 243
+    },
+    {
+      "state": "Delhi",
+      "election_type": "State Assembly",
+      "year": 2025,
+      "status": "completed",
+      "phases": 1,
+      "polling_date": "2025-02-05",
+      "result_date": "2025-02-08",
+      "seats": 70
+    },
+    {
+      "state": "West Bengal",
+      "election_type": "State Assembly",
+      "year": 2026,
+      "status": "upcoming",
+      "estimated_month": "April-May 2026",
+      "seats": 294
+    },
+    {
+      "state": "Tamil Nadu",
+      "election_type": "State Assembly",
+      "year": 2026,
+      "status": "upcoming",
+      "estimated_month": "April-May 2026",
+      "seats": 234
+    },
+    {
+      "state": "Kerala",
+      "election_type": "State Assembly",
+      "year": 2026,
+      "status": "upcoming",
+      "estimated_month": "April-May 2026",
+      "seats": 140
+    },
+    {
+      "state": "Assam",
+      "election_type": "State Assembly",
+      "year": 2026,
+      "status": "upcoming",
+      "estimated_month": "April-May 2026",
+      "seats": 126
+    },
+    {
+      "state": "Puducherry",
+      "election_type": "State Assembly",
+      "year": 2026,
+      "status": "upcoming",
+      "estimated_month": "April-May 2026",
+      "seats": 30
+    }
+  ],
+  "general_election": {
+    "next_lok_sabha": "2029",
+    "current_government_since": "June 2024",
+    "total_lok_sabha_seats": 543
+  }
+}

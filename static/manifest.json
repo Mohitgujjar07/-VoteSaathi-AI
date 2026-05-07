@@ -1,0 +1,21 @@
+{
+  "name": "VoteSaathi AI",
+  "short_name": "VoteSaathi",
+  "description": "आपका चुनाव साथी — Your Trusted Election Companion",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#FF6B00",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23FF6B00%22/><text y=%22.9em%22 x=%225%22 font-size=%2280%22>🗳️</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23FF6B00%22/><text y=%22.9em%22 x=%225%22 font-size=%2280%22>🗳️</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

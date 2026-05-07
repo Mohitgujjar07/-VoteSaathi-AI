@@ -1,0 +1,41 @@
+[
+  {
+    "state": "Default",
+    "state_code": "XX",
+    "primary_id": ["EPIC (Voter ID Card)"],
+    "alternate_ids": [
+      "Aadhaar Card",
+      "PAN Card",
+      "Unique Disability ID (UDID) Card",
+      "Service Identity Card with photograph issued to employees by Central/State Govt./PSUs/Public Limited Companies",
+      "Passbook with photograph issued by Bank/Post Office",
+      "Smart Card issued by RGI under NPR",
+      "MNREGA Job Card",
+      "Health Insurance Smart Card issued under the scheme of the Ministry of Labour",
+      "Pension document with photograph",
+      "Official identity card issued to MPs/MLAs/MLCs",
+      "Passport"
+    ],
+    "special_notes": "All 12 ECI approved documents are accepted across India.",
+    "pwd_facilities": "Ramps, wheelchairs, and priority access available.",
+    "senior_citizen_notes": "Priority queues for senior citizens (80+)."
+  },
+  {
+    "state": "Karnataka",
+    "state_code": "KA",
+    "primary_id": ["EPIC/Voter ID Card"],
+    "alternate_ids": ["Aadhaar Card", "Passport", "Driving License", "PAN Card", "MNREGA Job Card", "Bank/Post Office Passbook with photo", "Smart Card issued by RGI", "Pension document with photo"],
+    "special_notes": "Karnataka accepts all 12 ECI-approved alternate documents",
+    "pwd_facilities": "Wheelchairs available at all booths. Companion allowed for PwD voters.",
+    "senior_citizen_notes": "Priority queue for voters above 80 years."
+  },
+  {
+    "state": "Maharashtra",
+    "state_code": "MH",
+    "primary_id": ["EPIC/Voter ID Card"],
+    "alternate_ids": ["Aadhaar Card", "PAN Card", "Passport", "Driving License", "Service Identity Card"],
+    "special_notes": "Ensure your name is in the electoral roll even if you have an ID.",
+    "pwd_facilities": "Pick-up and drop facility for PwD voters in urban areas.",
+    "senior_citizen_notes": "Special help desks for senior citizens."
+  }
+]

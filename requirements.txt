@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+google-generativeai
+google-cloud-translate
+firebase-admin
+pydantic
+python-dotenv
+httpx
+pytest
+pytest-asyncio
+slowapi
